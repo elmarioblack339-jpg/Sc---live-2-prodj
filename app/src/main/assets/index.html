@@ -620,32 +620,7 @@ function updateBrowserPreview(entry){
  $('#browserPreviewKey').textContent=item.key||item.musicalKey||'—';
  const loadButton=$('#browserLoadSelected');if(loadButton)loadButton.textContent='CARGAR EN DECK '+(tgt+1);
 }
-document.querySelectorAll('[data-libtab]').forEach(b=>b.classList.toggle('active',b.dataset.libtab===libTab));
- if(!all.length){list.innerHTML='<div style="padding:22px;color:#a9bdd5">No hay canciones para mostrar. Concede permiso de música o añade archivos locales.</div>';return}
- all.forEach((entry,index)=>{
-  const item=entry.item,isNative=entry.kind==='native';
-  const title=isNative?(item.title||'Audio sin título'):item.name.replace(/\\.[^.]+$/,'');
-  const artist=isNative&&item.artist&&item.artist!=='<unknown>'?item.artist:'—';
-  const album=isNative&&item.album&&item.album!=='<unknown>'?item.album:(isNative?'Música del teléfono':'Archivo local');
-  const bpm=Number(item.bpm)>0?Number(item.bpm).toFixed(1):'—';
-  const key=item.key||item.musicalKey||'—';
-  const duration=isNative?fmtTrackDuration(item.duration):'—';
-  const row=document.createElement('div');const entryKey=isNative?'native:'+String(item.uri||item.title||index):'file:'+String(item.name)+'|'+String(item.size);row.className='trackrow'+(selectedBrowserTrackKey===entryKey?' selected':'');
-  const cells=[['trackTitle',title],['trackArtist artistCol',artist],['trackAlbum albumCol',album],['trackNum',bpm],['trackKey',key],['trackNum',duration]];
-  cells.forEach(([cls,value])=>{const cell=document.createElement('span');cell.className=cls;cell.textContent=value;row.appendChild(cell)});
-  const actions=document.createElement('div');actions.className='trackActions';
-  [0,1].forEach(deck=>{const b=document.createElement('button');b.type='button';b.textContent='DECK '+(deck+1);b.onclick=async ev=>{ev.stopPropagation();if(isNative)await loadNativeTrack(item,deck);else{const ok=await load(item,deck);if(ok)lib.classList.remove('show')}};actions.appendChild(b)});
-  row.appendChild(actions);row.onclick=()=>{selectedBrowserTrackKey=entryKey;updateBrowserPreview(entry);renderLibrary()};list.appendChild(row);
- });
- const selected=all.find(entry=>{const item=entry.item;return selectedBrowserTrackKey===(entry.kind==='native'?'native:'+String(item.uri||item.title||''):'file:'+String(item.name)+'|'+String(item.size))})||all[0];if(selected){const item=selected.item;selectedBrowserTrackKey=selected.kind==='native'?'native:'+String(item.uri||item.title||''):'file:'+String(item.name)+'|'+String(item.size);updateBrowserPreview(selected)}
-}
-function updateBrowserPreview(entry){
- if(!entry)return;const item=entry.item,isNative=entry.kind==='native';
- $('#browserPreviewTitle').textContent=isNative?(item.title||'Audio sin título'):item.name.replace(/\\.[^.]+$/,'');
- $('#browserPreviewArtist').textContent=isNative?(item.artist&&item.artist!=='<unknown>'?item.artist+' · ':'')+(item.album||'Música del teléfono'):'Archivo local · '+((item.webkitRelativePath||'').split('/').slice(-2,-1)[0]||'Archivos');
- $('#browserPreviewBpm').textContent=Number(item.bpm)>0?Number(item.bpm).toFixed(1):'—';
- $('#browserPreviewKey').textContent=item.key||item.musicalKey||'—';
-}
+
 document.querySelectorAll('[data-libtab]').forEach(b=>b.onclick=()=>{libTab=b.dataset.libtab;selectedBrowserTrackKey='';selectedBrowserEntry=null;renderLibrary()});
 $('#libclose').onclick=()=>lib.classList.remove('show');$('#libadd').onclick=()=>$('#file').click();$('#libfolder').onclick=()=>$('#folderfile').click();$('#folderfile').onchange=e=>addLibraryFiles(e.target.files);$('#file').addEventListener('change',e=>addLibraryFiles(e.target.files));$('#libsearch').oninput=()=>{selectedBrowserTrackKey='';selectedBrowserEntry=null;renderLibrary()};$('#browserInternet').onclick=()=>openOnlineBrowser();
 $('#browserLoadSelected').onclick=async()=>{if(!selectedBrowserEntry){msg('Selecciona una canción primero');return}const entry=selectedBrowserEntry,deckIndex=tgt;if(entry.kind==='native')await loadNativeTrack(entry.item,deckIndex);else{const ok=await load(entry.item,deckIndex);if(ok)lib.classList.remove('show')}};
@@ -653,7 +628,6 @@ $('#browserPreviewToggle').onclick=()=>{const b=$('#browserPreviewToggle');b.cla
 let browserTextScale=1;$('#browserTextDown').onclick=()=>{browserTextScale=Math.max(.8,browserTextScale-.1);document.querySelectorAll('#library .trackTitle').forEach(e=>e.style.fontSize=(16*browserTextScale)+'px')};$('#browserTextUp').onclick=()=>{browserTextScale=Math.min(1.4,browserTextScale+.1);document.querySelectorAll('#library .trackTitle').forEach(e=>e.style.fontSize=(16*browserTextScale)+'px')};
 $('#browserInfo').onclick=()=>alert('BQ DJ LIVE · Biblioteca musical local. BPM y tonalidad aparecen cuando Android o el análisis de pista proporcionan esos datos.');
 
-$('#libclose').onclick=()=>lib.classList.remove('show');$('#libadd').onclick=()=>$('#file').click();$('#libfolder').onclick=()=>$('#folderfile').click();$('#folderfile').onchange=e=>addLibraryFiles(e.target.files);$('#file').addEventListener('change',e=>addLibraryFiles(e.target.files));$('#libsearch').oninput=()=>{selectedBrowserTrack=null;renderLibrary()};$('#browserInternet').onclick=()=>openOnlineBrowser();
 
 /* ---------- controles ---------- */
 function btn(x,y,w,h,t,c,dn,up){const e=el('bt '+(c||''),x-w/2,y-h/2,w,h,t);e.onpointerdown=v=>{v.preventDefault();e.setPointerCapture(v.pointerId);e.classList.add('dn');init();dn&&dn(e)};e.onpointerup=e.onpointercancel=()=>{if(!e.classList.contains('dn'))return;e.classList.remove('dn');up&&up(e)};return e}
