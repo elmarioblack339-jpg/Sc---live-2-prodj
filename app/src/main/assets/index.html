@@ -287,49 +287,53 @@ body.ultra-3d-mode .bt.cue,body.ultra-3d-mode .bt.pl{transform:none}
 
 #sourceAssistPanel{margin:10px 0 18px;padding:10px;border:1px solid #41617f;border-radius:8px;background:linear-gradient(145deg,#101b2a,#080e17);color:#eaf3ff;font-family:Arial,sans-serif;box-shadow:0 5px 14px #0008}#sourceAssistPanel h3{margin:0 0 8px;color:#8fd5ff;font-size:12px;letter-spacing:.1em}#sourceChoices,#channelChoices{display:flex;flex-wrap:wrap;gap:7px;margin:7px 0}.sourceChoice,.channelChoice,#smartAssistToggle{border:1px solid #40536b;border-radius:5px;background:#172638;color:#dceaff;padding:8px 10px;font-size:10px;font-weight:900;letter-spacing:.04em}.sourceChoice.active,.channelChoice.active{border-color:#35c9ff;background:#123d5a;color:#fff;box-shadow:0 0 8px #159bdb66}.sourceChoice:disabled,.channelChoice:disabled{opacity:.35}#sourceHelp{font-size:9px;color:#aebfd2;line-height:1.4}#smartAssistBar{display:flex;align-items:center;gap:8px;margin-top:9px;padding-top:8px;border-top:1px solid #293c50}#smartAssistToggle{margin-left:auto;border-color:#238c61;background:#123b2c;color:#aaffd0}#smartAssistToggle.off{border-color:#8b5360;background:#3b1821;color:#ffc5cb}#smartAssistStatus{font:9px 'Courier New',monospace;color:#9ccfff}#smartAssistMessages{min-height:16px;margin-top:7px;color:#ffe19a;font-size:10px;line-height:1.45;white-space:pre-line}@media(max-width:520px){#sourceAssistPanel{padding:8px 6px}.sourceChoice,.channelChoice,#smartAssistToggle{padding:7px 8px;font-size:9px}}
 
-/* BQ DJ LIVE · Browser inspirado en la biblioteca SC LIVE 4 */
-#library{padding:clamp(8px,1.5vw,20px);background:radial-gradient(ellipse at 50% 0%,#14243b 0%,#080d16 48%,#03060b 100%);font:13px Arial,sans-serif;overflow:hidden;display:none;grid-template-rows:auto auto minmax(0,1fr) auto;gap:10px}
+/* BQ DJ LIVE · Browser de biblioteca inspirado en la referencia SC LIVE 4 */
+#library{position:fixed;inset:0;z-index:500;display:none;grid-template-rows:58px minmax(0,1fr) 68px;background:#08090b;color:#f3f3f3;font:14px Arial,sans-serif;overflow:hidden;touch-action:pan-y;padding:0}
 #library.show{display:grid}
-#library .libhead{margin:0;min-width:0}
-#library .browserTop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border:1px solid #38577c;border-radius:10px;background:linear-gradient(180deg,#263a55,#0a1322);box-shadow:inset 0 1px #ffffff25,0 5px 16px #0009}
-#library .browserBrand{font-size:clamp(16px,2.1vw,24px);font-weight:900;letter-spacing:.08em;color:#f4f8ff;white-space:nowrap}
-#library .browserBrand em{font-style:normal;color:#37a0ff}
-#library .browserActions{display:flex;gap:7px;align-items:center}
-#library .libaction{padding:9px 12px;border:1px solid #506681;border-radius:7px;background:linear-gradient(#34465f,#111d2d);color:#f4f8ff;font-weight:700;box-shadow:inset 0 1px #ffffff22,0 2px 4px #0009}
-#library .libaction:active{transform:translateY(1px)}
-#library #libsearch{min-width:0;width:100%;padding:12px 14px;border-radius:8px;border:1px solid #536b88;background:#080f1b;color:white;font-size:14px;box-shadow:inset 0 2px 7px #000}
-#library .browserToolbar{display:grid;grid-template-columns:minmax(180px,1fr) auto;gap:9px;align-items:center}
-#library .browserMain{display:grid;grid-template-columns:minmax(145px,19%) minmax(0,1fr) minmax(150px,18%);gap:9px;min-height:0}
-#library .browserSide,#library .browserTracks,#library .browserPreview{min-height:0;border:1px solid #344d6b;border-radius:10px;background:linear-gradient(145deg,#121e30,#070c15);box-shadow:inset 0 1px #ffffff18,0 4px 12px #0008;overflow:hidden}
-#library .browserSide{display:flex;flex-direction:column;padding:7px;gap:5px}
-#library .browserSection{padding:8px 9px;color:#8fa9c8;font-size:10px;font-weight:800;letter-spacing:.15em}
-#library .browserSide button{display:flex;align-items:center;gap:9px;width:100%;padding:10px 9px;border:1px solid transparent;border-radius:7px;background:transparent;color:#dce8f7;text-align:left;font-weight:700}
-#library .browserSide button.active{background:linear-gradient(90deg,#1558a8,#102c4b);border-color:#388dff;box-shadow:0 0 12px #167cff55;color:white}
-#library .browserTracks{display:flex;flex-direction:column}
-#library .browserTableHead{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) minmax(0,1.4fr) 58px 54px 62px 104px;gap:5px;padding:10px 9px;background:linear-gradient(#273b55,#142338);border-bottom:1px solid #46617f;color:#bcd1e9;font-size:11px;font-weight:800;letter-spacing:.04em}
-#library #liblist{display:flex;flex-direction:column;gap:0;overflow:auto;min-height:0;overscroll-behavior:contain}
-#library .trackrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) minmax(0,1.4fr) 58px 54px 62px 104px;gap:5px;align-items:center;padding:9px;border:0;border-bottom:1px solid #25364b;border-radius:0;background:linear-gradient(90deg,#111b2a,#0a111c);color:#e8f1fb;min-height:43px}
-#library .trackrow:nth-child(even){background:linear-gradient(90deg,#172337,#0d1725)}
-#library .trackrow.selected{background:linear-gradient(90deg,#075fc9,#12417c);box-shadow:inset 3px 0 #54b4ff,inset 0 0 14px #62baff22}
-#library .trackrow .trackTitle{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#library .trackrow .trackArtist,#library .trackrow .trackAlbum{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c1d0e2}
-#library .trackrow .trackNum{text-align:center;font-variant-numeric:tabular-nums}
-#library .trackrow .trackKey{color:#f0d45c;text-align:center;font-weight:800}
-#library .trackrow .trackActions{display:flex;gap:4px;justify-content:flex-end}
-#library .trackrow .trackActions button{padding:6px 7px;border:1px solid #438ee0;border-radius:5px;background:#102b4b;color:#fff;font-size:10px;font-weight:800}
-#library .browserPreview{display:flex;flex-direction:column;padding:10px;gap:9px}
-#library .previewTitle{font-size:12px;font-weight:900;letter-spacing:.1em;color:#b9d8ff}
-#library .previewArt{display:flex;align-items:center;justify-content:center;min-height:90px;flex:1;border:1px solid #3b5a7e;border-radius:8px;background:radial-gradient(circle at 50% 40%,#244d7c,#0a1424 70%);font-size:44px;color:#8bc7ff}
-#library .previewTrack{font-size:15px;font-weight:900;color:#fff;overflow-wrap:anywhere}
-#library .previewMeta{font-size:11px;color:#9fb5d0;line-height:1.5}
-#library .previewStats{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-#library .previewStats div{padding:7px 5px;border:1px solid #344b68;border-radius:6px;background:#0b1421;text-align:center;color:#8fa9c8;font-size:9px}
-#library .previewStats strong{display:block;margin-top:3px;color:#f2f7ff;font-size:14px}
-#library .browserBottom{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#91a9c6;font-size:10px}
-#library .browserBottom .libfoot{margin:0}
-@media(max-width:680px){#library .browserMain{grid-template-columns:112px minmax(0,1fr)}#library .browserPreview{display:none}#library .browserTableHead,#library .trackrow{grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) 46px 42px 58px 92px}#library .browserTableHead .albumCol,#library .trackrow .trackAlbum{display:none}#library .browserBrand{font-size:15px}#library .browserActions .libaction{padding:8px;font-size:10px}#library .browserSide button{padding:8px 5px;font-size:11px}}
-@media(max-width:420px){#library .browserMain{grid-template-columns:88px minmax(0,1fr)}#library .browserTableHead,#library .trackrow{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) 40px 38px 76px}#library .artistCol,#library .trackArtist{display:none}#library .trackrow{padding:8px 5px}#library .browserTableHead{padding:8px 5px;font-size:9px}}
-
+#library .browserTop{display:grid;grid-template-columns:110px 54px minmax(100px,1fr) auto auto minmax(0,1fr);align-items:center;gap:10px;padding:0 14px;background:#050506;border-bottom:2px solid #303238;min-width:0}
+#library .usbSlot{height:100%;display:flex;align-items:center;justify-content:center;gap:7px;border-right:1px solid #292a2e;color:#eee;font-size:12px;font-weight:800;letter-spacing:.05em}
+#library .usbSlot span{font-size:20px}
+#library .browserBack{height:42px;width:48px;border:1px solid #44464b;background:#111;color:#ddd;font-size:30px;line-height:1}
+#library .browserBrand{font-size:clamp(18px,2vw,27px);font-weight:500;letter-spacing:.02em;color:#f4f4f4;white-space:nowrap}
+#library .browserActions{display:flex;align-items:center;gap:7px}
+#library .libaction{min-height:38px;padding:8px 12px;border:1px solid #44464b;border-radius:0;background:#17181b;color:#e8e8e8;font-size:12px;font-weight:800;white-space:nowrap}
+#library .libaction.primary{background:#1477e8;border-color:#328cff;color:#fff}
+#library .browserTools{display:flex;justify-content:flex-end;align-items:center;gap:12px;color:#ddd;font-size:18px;white-space:nowrap}
+#library .browserTools button{border:0;background:transparent;color:#eee;font-size:18px;padding:7px 4px}
+#library .browserTools .clock{font-size:13px;font-variant-numeric:tabular-nums;border-left:1px solid #333;padding-left:14px}
+#library .browserSearch{min-width:0;width:min(220px,22vw);height:34px;padding:6px 9px;background:#17181b;border:1px solid #383a40;color:#fff;border-radius:2px}
+#library .browserMain{display:grid;grid-template-columns:120px minmax(0,1fr);min-height:0;overflow:hidden}
+#library .browserSide{display:flex;flex-direction:column;gap:0;background:#292a2e;border-right:3px solid #44464b;overflow:auto}
+#library .browserSide button{min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-bottom:1px solid #44464b;background:transparent;color:#e0e0e0;font-size:11px;font-weight:800;letter-spacing:.03em}
+#library .browserSide button .navIcon{font-size:23px;line-height:1}
+#library .browserSide button.active{background:#3c3d42;color:#fff;box-shadow:inset 4px 0 #1477e8}
+#library .browserTracks{display:flex;flex-direction:column;min-width:0;min-height:0;background:#090a0c;overflow:hidden}
+#library .browserTableHead{display:grid;grid-template-columns:minmax(150px,19%) 58px minmax(0,1fr) 92px 88px;align-items:center;gap:0;min-height:54px;padding:0 10px;background:#333438;border-bottom:2px solid #505157;color:#c9cbd0;font-size:12px;font-weight:800}
+#library .browserTableHead span:nth-child(4),#library .browserTableHead span:nth-child(5){text-align:center}
+#library #liblist{display:flex;flex-direction:column;min-height:0;overflow:auto;overscroll-behavior:contain}
+#library .trackrow{display:grid;grid-template-columns:minmax(150px,19%) 58px minmax(0,1fr) 92px 88px;align-items:center;gap:0;min-height:62px;padding:0 10px;border:0;border-bottom:1px solid #37383c;border-radius:0;background:#292a2d;color:#f4f4f4}
+#library .trackrow:nth-child(even){background:#08090b}
+#library .trackrow.selected{background:#0878e8;color:#fff;box-shadow:inset 0 0 0 1px #4aa0ff}
+#library .trackWave{height:48px;display:flex;align-items:center;gap:2px;padding:3px 7px;overflow:hidden;background:#101114}
+#library .trackWave i{display:block;flex:1;min-width:2px;border-radius:1px;background:linear-gradient(180deg,#f5f5f5 0 23%,#f5b12c 24% 46%,#167bff 47% 100%);opacity:.96}
+#library .trackrow.selected .trackWave{background:#0756a7}
+#library .trackCover{width:48px;height:48px;display:flex;align-items:center;justify-content:center;margin:auto;border:1px solid #53565d;background:linear-gradient(145deg,#36445b,#11151c);color:#e9f1ff;font-size:23px;font-weight:900;overflow:hidden}
+#library .trackTitle{min-width:0;padding:0 14px;font-size:clamp(15px,1.55vw,22px);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#library .trackTitle small{display:block;margin-top:3px;color:#bfc1c5;font-size:10px}
+#library .trackNum{font-size:clamp(17px,1.8vw,24px);font-variant-numeric:tabular-nums;text-align:center}
+#library .trackKey{height:100%;display:flex;align-items:center;justify-content:center;font-size:clamp(16px,1.8vw,23px);background:#08090b;color:#f1f1f1}
+#library .trackKey.hasKey{background:#19e51b;color:#050505}
+#library .trackrow.selected .trackKey{background:#0868c7;color:#fff}
+#library .browserBottom{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:7px 12px;background:#050506;border-top:2px solid #34363a}
+#library .browserBottom .libfoot{margin:0;color:#aeb2ba;font-size:10px}
+#library .browserBottom small{color:#aeb2ba;font-size:10px}
+#library .browserBottom .loadSelected{min-height:42px;padding:8px 18px;border:1px solid #328cff;background:#1477e8;color:#fff;font-size:12px;font-weight:900}
+#library .deckMini{display:flex;gap:6px;align-items:center}
+#library .deckMini span{display:block;min-width:110px;padding:7px 9px;border:1px solid #3c3e44;background:#17181b;color:#ddd;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#library .deckMini b{color:#57a8ff;margin-right:6px}
+#library .emptyTracks{padding:24px;color:#b7bbc2}
+#library .browserPreviewData{display:none}
+@media(max-width:720px){#library{grid-template-rows:54px minmax(0,1fr) 62px}#library .browserTop{grid-template-columns:68px 42px minmax(70px,1fr) auto;gap:5px;padding:0 6px}#library .usbSlot{font-size:9px}#library .browserBack{width:38px;height:38px;font-size:24px}#library .browserBrand{font-size:16px}#library .browserSearch{display:none}#library .browserTools{display:none}#library .browserActions{gap:3px}#library .libaction{padding:7px 8px;font-size:10px}#library .browserMain{grid-template-columns:76px minmax(0,1fr)}#library .browserSide button{min-height:55px;font-size:9px}#library .browserSide button .navIcon{font-size:19px}#library .browserTableHead{grid-template-columns:minmax(76px,23%) 42px minmax(0,1fr) 54px 48px;padding:0 4px;font-size:9px}#library .trackrow{grid-template-columns:minmax(76px,23%) 42px minmax(0,1fr) 54px 48px;min-height:55px;padding:0 4px}#library .trackWave{height:42px;padding:2px;gap:1px}#library .trackCover{width:36px;height:36px;font-size:17px}#library .trackTitle{padding:0 6px;font-size:13px}#library .trackNum,#library .trackKey{font-size:14px}#library .browserBottom{grid-template-columns:minmax(0,1fr) auto;padding:5px}#library .browserBottom .libfoot,#library .deckMini{display:none}#library .browserBottom .loadSelected{min-height:38px;padding:6px 10px;font-size:10px}}
 </style></head><body>
 <div id="splash" aria-label="BQ DJ LIVE · sello animado"><div class="stampRing" aria-hidden="true"></div><div class="stampImpact" aria-hidden="true"></div><div class="brandReveal"><svg id="splashLogo" viewBox="0 0 260 220" role="img" aria-label="BQ DJ LIVE logo"><defs><linearGradient id="bqg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#8dc5ff"/><stop offset="1" stop-color="#7957ff"/></linearGradient></defs><circle cx="130" cy="104" r="91" fill="none" stroke="#286dff" stroke-width="2" opacity=".8"/><circle cx="130" cy="104" r="82" fill="#090d18" stroke="#8c63ff" stroke-width="1.5"/><text x="130" y="143" text-anchor="middle" font-family="Arial,sans-serif" font-size="104" font-weight="900" letter-spacing="-10" fill="url(#bqg)">BQ</text></svg><div id="splashTitle">BQ DJ LIVE</div><div id="splashSub">PRO DJ SYSTEM</div></div><button id="skipSplash" type="button" aria-label="Omitir presentación">OMITIR</button></div><div class="top" id="msg"></div><div id="appTools"><button id="recToggle" type="button">● REC</button><span id="localClock" title="Toca para cambiar formato">--:--</span><button id="lockUi" type="button">🔓 Bloquear</button><button id="displaySize" type="button">⛶ Tamaño</button><select id="coverSize" aria-label="Tamaño de controladora"><option value="small">PEQUEÑO</option><option value="medium">NORMAL</option><option value="large">GRANDE</option></select><button id="ultra3dToggle" type="button" aria-pressed="false">ULTRA 3D</button><button id="coverBg" type="button">FONDO: NEGRO</button></div>
 <div id="wrap"><div id="st"></div></div>
@@ -353,11 +357,40 @@ body.ultra-3d-mode .bt.cue,body.ultra-3d-mode .bt.pl{transform:none}
 <div class="drAmpLevel"><label for="drHighLevel">MID / HIGH · MEDIOS + BRILLO</label><div class="drAmpTrack"><i id="drHighLevel"></i></div><output id="drHighDb">−∞ dB</output></div>
 </div>
 <div id="drFoot"><span>INPUT L/R · 6 OUTPUT CHANNELS</span><span>LOW / MID / HIGH · SIX INDEPENDENT DSP CHANNELS</span><span id="drStatus">PROCESSOR BYPASS · ORIGINAL SIGNAL</span></div>
-</section><section id="sourceAssistPanel" aria-label="Fuente de audio y SMART AUDIO ASSIST"><h3>FUENTE DE AUDIO</h3><div id="sourceChoices"><button type="button" class="sourceChoice active" data-source="phone">📱 MODO CELULAR</button><button type="button" class="sourceChoice" data-source="headphones">🎧 AUDÍFONOS</button><button type="button" class="sourceChoice" data-source="bluetooth">ᛒ BLUETOOTH</button></div><div id="sourceHelp">Modo celular: canales combinados. Para audífonos o Bluetooth puedes elegir el modo de canales.</div><div id="channelChoices"><button type="button" class="channelChoice active" data-channel="combined">CANALES COMBINADOS</button><button type="button" class="channelChoice" data-channel="stereo">SEPARACIÓN L/R · BAJOS L / MEDIOS + AGUDOS R</button></div><div id="smartAssistBar"><span aria-hidden="true">🎙</span><div><strong style="font-size:10px">SMART AUDIO ASSIST</strong><div id="smartAssistStatus">MICRÓFONO · ESPERANDO PERMISO</div></div><button type="button" id="smartAssistToggle">MIC ON</button></div><div id="smartAssistMessages" aria-live="polite">Análisis acústico y recomendaciones discretas aparecerán aquí.</div></section><button id="proClose">Cerrar menú</button></div></div><div id="library">
-<div class="browserTop"><div class="browserBrand">BQ <em>DJ LIVE</em> · BROWSER</div><div class="browserActions"><button class="libaction" id="browserInternet" type="button">🌐 INTERNET</button><button class="libaction" id="libclose" type="button">CERRAR ✕</button></div></div>
-<div class="browserToolbar"><input id="libsearch" placeholder="⌕  Buscar canciones, artistas, álbumes…"><div class="browserActions"><button class="libaction" id="libadd" type="button">＋ Música</button><button class="libaction" id="libfolder" type="button">＋ Carpeta</button></div></div>
+</section><section id="sourceAssistPanel" aria-label="Fuente de audio y SMART AUDIO ASSIST"><h3>FUENTE DE AUDIO</h3><div id="sourceChoices"><button type="button"<div id="library">
+<div class="browserTop">
+ <div class="usbSlot"><span>▣</span><b>USB 1</b></div>
+ <button class="browserBack" id="libclose" type="button" aria-label="Volver">‹</button>
+ <div class="browserBrand">BROWSE</div>
+ <input class="browserSearch" id="libsearch" placeholder="Buscar pista…">
+ <div class="browserActions"><button class="libaction primary" id="browserPreviewToggle" type="button">PREVIEW</button><button class="libaction" id="browserInternet" type="button">🌐</button></div>
+ <div class="browserTools"><button id="browserTextDown" type="button" aria-label="Reducir texto">A</button><button id="browserTextUp" type="button" aria-label="Aumentar texto">A⁺</button><span>│</span><button type="button" id="browserInfo" aria-label="Información">ⓘ</button><span class="clock" id="browserElapsed">0:00:00</span></div>
+</div>
 <div class="browserMain">
-<aside class="browserSide"><div class="browserSection">COLECCIÓN</div><button type="button" class="active" data-libtab="Todas">♫ Todas las canciones</button><button type="button" data-libtab="Listas">☷ Listas</button><button type="button" data-libtab="Géneros">◉ Géneros</button><button type="button" data-libtab="Artistas">♙ Artistas</button><button type="button" data-libtab="Álbumes">▣ Álbumes</button><button type="button" data-libtab="Carpetas">▰ Carpetas</button><div class="browserSection">DISPOSITIVOS</div><button type="button" data-libtab="USB">▤ USB</button><button type="button" data-libtab="SD">▣ SD</button><button type="button" data-libtab="Descargas">⇩ Descargas</button></aside>
+ <aside class="browserSide">
+  <button type="button" data-libtab="Artistas"><span class="navIcon">♙</span>ARTIST</button>
+  <button type="button" data-libtab="Álbumes"><span class="navIcon">▣</span>ALBUM</button>
+  <button type="button" class="active" data-libtab="Todas"><span class="navIcon">♫</span>TRACK</button>
+  <button type="button" data-libtab="Key"><span class="navIcon">♯</span>KEY</button>
+  <button type="button" data-libtab="Listas"><span class="navIcon">☷</span>PLAYLIST</button>
+  <button type="button" data-libtab="History"><span class="navIcon">◷</span>HISTORY</button>
+  <button type="button" data-libtab="Matching"><span class="navIcon">◎</span>MATCHING</button>
+  <button type="button" data-libtab="Carpetas"><span class="navIcon">▱</span>FOLDER</button>
+  <button type="button" data-libtab="REC"><span class="navIcon">◉</span>REC</button>
+ </aside>
+ <section class="browserTracks">
+  <div class="browserTableHead"><span>WAVEFORM</span><span></span><span>TRACK</span><span>BPM ▲</span><span>KEY ▲</span></div>
+  <div id="liblist"></div>
+ </section>
+</div>
+<div class="browserBottom">
+ <div class="libfoot">BQ DJ LIVE · Selecciona una canción y cárgala en el deck elegido. La pista que está sonando se protege.</div>
+ <div class="deckMini"><span><b>DECK 1</b><i id="browserDeck1">Vacío</i></span><span><b>DECK 2</b><i id="browserDeck2">Vacío</i></span></div>
+ <button class="loadSelected" id="browserLoadSelected" type="button">CARGAR EN DECK 1</button>
+ <small id="browserCount">Biblioteca local</small>
+</div>
+<div class="browserPreviewData" aria-hidden="true"><span id="browserPreviewTitle"></span><span id="browserPreviewArtist"></span><span id="browserPreviewBpm"></span><span id="browserPreviewKey"></span></div>
+</div>tton><button type="button" data-libtab="SD">▣ SD</button><button type="button" data-libtab="Descargas">⇩ Descargas</button></aside>
 <section class="browserTracks"><div class="browserTableHead"><span>TÍTULO</span><span class="artistCol">ARTISTA</span><span class="albumCol">ÁLBUM</span><span>BPM</span><span>KEY</span><span>DUR.</span><span>CARGAR</span></div><div id="liblist"></div></section>
 <aside class="browserPreview"><div class="previewTitle">VISTA PREVIA</div><div class="previewArt" id="browserPreviewArt">♫</div><div class="previewTrack" id="browserPreviewTitle">Selecciona una canción</div><div class="previewMeta" id="browserPreviewArtist">Biblioteca musical local</div><div class="previewStats"><div>BPM<strong id="browserPreviewBpm">—</strong></div><div>KEY<strong id="browserPreviewKey">—</strong></div></div></aside>
 </div>
@@ -533,15 +566,61 @@ $('#advancedSettingsLock').addEventListener('click',()=>{advancedSettingsLocked=
 function makeSatCurve(amount){const n=256,c=new Float32Array(n),k=amount*30;for(let i=0;i<n;i++){const x=i*2/(n-1)-1;c[i]=k?Math.tanh(x*(1+k))/Math.tanh(1+k):x}return c;}
 let selectedBrowserTrackKey='';
 function fmtTrackDuration(ms){const sec=Math.max(0,Math.round((Number(ms)||0)/1000));return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+function browserWave(seed){
+ let h=2166136261;for(let i=0;i<String(seed).length;i++){h^=String(seed).charCodeAt(i);h=Math.imul(h,16777619)}
+ let out='';for(let i=0;i<54;i++){h=(Math.imul(h,1664525)+1013904223)>>>0;const v=12+(h%35);out+='<i style="height:'+v+'px"></i>'}return out;
+}
+let selectedBrowserEntry=null;
+function browserEntryKey(entry,index){const item=entry.item;return entry.kind==='native'?'native:'+String(item.uri||item.title||index):'file:'+String(item.name)+'|'+String(item.size)}
+function browserEntries(){
+ const q=($('#libsearch').value||'').toLowerCase().trim();
+ let entries=[...nativeTracks.map(item=>({kind:'native',item})),...library.map(item=>({kind:'file',item}))];
+ entries=entries.filter(e=>{const i=e.item;return (String(i.title||i.name||'')+' '+String(i.artist||'')+' '+String(i.album||'')+' '+String(i.key||i.musicalKey||'')).toLowerCase().includes(q)});
+ if(libTab==='Artistas')entries=entries.filter(e=>e.kind==='native'&&e.item.artist&&e.item.artist!=='<unknown>').sort((a,b)=>String(a.item.artist).localeCompare(String(b.item.artist)));
+ if(libTab==='Álbumes')entries=entries.filter(e=>e.kind==='native'&&e.item.album&&e.item.album!=='<unknown>').sort((a,b)=>String(a.item.album).localeCompare(String(b.item.album)));
+ if(libTab==='Key')entries=entries.filter(e=>e.item.key||e.item.musicalKey);
+ if(libTab==='Carpetas')entries=entries.filter(e=>e.kind==='file'&&(e.item.webkitRelativePath||'').includes('/'));
+ if(['Listas','History','Matching','REC'].includes(libTab))entries=[];
+ return entries;
+}
+function renderBrowserDecks(){
+ [0,1].forEach(i=>{const d=D[i],el=$('#browserDeck'+(i+1));if(!el)return;el.textContent=d&&d.name?d.name:(d&&d.buf?'Pista cargada':'Vacío')});
+ const loadButton=$('#browserLoadSelected');if(loadButton)loadButton.textContent='CARGAR EN DECK '+(tgt+1);
+}
 function renderLibrary(){
- const q=($('#libsearch').value||'').toLowerCase().trim(),list=$('#liblist');list.innerHTML='';
- const native= nativeTracks.filter(t=>(String(t.title||'')+' '+String(t.artist||'')+' '+String(t.album||'')).toLowerCase().includes(q));
- let files=library.filter(f=>f.name.toLowerCase().includes(q));
- if(libTab==='Descargas')files=files.filter(f=>/download|descarga/i.test(f.webkitRelativePath||f.name));
- if(libTab==='Carpetas')files=files.filter(f=>(f.webkitRelativePath||'').includes('/'));
- const all=[...native.map(track=>({kind:'native',item:track})),...files.map(file=>({kind:'file',item:file}))];
- $('#browserCount').textContent=all.length+' pistas visibles';
+ const list=$('#liblist');list.innerHTML='';const all=browserEntries();
+ $('#browserCount').textContent=all.length+' pistas';
  document.querySelectorAll('[data-libtab]').forEach(b=>b.classList.toggle('active',b.dataset.libtab===libTab));
+ if(!all.length){const message=['Listas','History','Matching','REC'].includes(libTab)?'Esta sección todavía no tiene datos disponibles.':'No hay canciones para mostrar. Concede permiso de música o añade archivos locales.';list.innerHTML='<div class="emptyTracks">'+message+'</div>';selectedBrowserEntry=null;renderBrowserDecks();return}
+ all.forEach((entry,index)=>{
+  const item=entry.item,isNative=entry.kind==='native';
+  const title=isNative?(item.title||'Audio sin título'):item.name.replace(/\\.[^.]+$/,'');
+  const artist=isNative&&item.artist&&item.artist!=='<unknown>'?item.artist:'';
+  const bpm=Number(item.bpm)>0?Number(item.bpm).toFixed(1):'—';
+  const key=item.key||item.musicalKey||'';
+  const row=document.createElement('div'),keyValue=browserEntryKey(entry,index);
+  row.className='trackrow'+(selectedBrowserTrackKey===keyValue?' selected':'');
+  const wave=document.createElement('div');wave.className='trackWave';wave.innerHTML=browserWave(title+'|'+String(item.album||''));row.appendChild(wave);
+  const cover=document.createElement('div');cover.className='trackCover';cover.textContent=(String(item.album||title).trim().charAt(0)||'♫').toUpperCase();row.appendChild(cover);
+  const name=document.createElement('div');name.className='trackTitle';name.textContent=title;if(artist){const small=document.createElement('small');small.textContent=artist;name.appendChild(small)}row.appendChild(name);
+  const tempo=document.createElement('div');tempo.className='trackNum';tempo.textContent=bpm;row.appendChild(tempo);
+  const tonal=document.createElement('div');tonal.className='trackKey'+(key?' hasKey':'');tonal.textContent=key||'—';row.appendChild(tonal);
+  row.onclick=()=>{selectedBrowserTrackKey=keyValue;selectedBrowserEntry=entry;updateBrowserPreview(entry);renderLibrary()};
+  list.appendChild(row);
+ });
+ const chosen=all.find((entry,index)=>browserEntryKey(entry,index)===selectedBrowserTrackKey)||all[0];
+ if(chosen){selectedBrowserEntry=chosen;selectedBrowserTrackKey=browserEntryKey(chosen,all.indexOf(chosen));updateBrowserPreview(chosen)}
+ renderBrowserDecks();
+}
+function updateBrowserPreview(entry){
+ if(!entry)return;const item=entry.item,isNative=entry.kind==='native';
+ $('#browserPreviewTitle').textContent=isNative?(item.title||'Audio sin título'):item.name.replace(/\\.[^.]+$/,'');
+ $('#browserPreviewArtist').textContent=isNative?(item.artist&&item.artist!=='<unknown>'?item.artist+' · ':'')+(item.album||'Música del teléfono'):'Archivo local';
+ $('#browserPreviewBpm').textContent=Number(item.bpm)>0?Number(item.bpm).toFixed(1):'—';
+ $('#browserPreviewKey').textContent=item.key||item.musicalKey||'—';
+ const loadButton=$('#browserLoadSelected');if(loadButton)loadButton.textContent='CARGAR EN DECK '+(tgt+1);
+}
+document.querySelectorAll('[data-libtab]').forEach(b=>b.classList.toggle('active',b.dataset.libtab===libTab));
  if(!all.length){list.innerHTML='<div style="padding:22px;color:#a9bdd5">No hay canciones para mostrar. Concede permiso de música o añade archivos locales.</div>';return}
  all.forEach((entry,index)=>{
   const item=entry.item,isNative=entry.kind==='native';
@@ -567,7 +646,13 @@ function updateBrowserPreview(entry){
  $('#browserPreviewBpm').textContent=Number(item.bpm)>0?Number(item.bpm).toFixed(1):'—';
  $('#browserPreviewKey').textContent=item.key||item.musicalKey||'—';
 }
-document.querySelectorAll('[data-libtab]').forEach(b=>b.onclick=()=>{libTab=b.dataset.libtab;selectedBrowserTrackKey='';renderLibrary()});
+document.querySelectorAll('[data-libtab]').forEach(b=>b.onclick=()=>{libTab=b.dataset.libtab;selectedBrowserTrackKey='';selectedBrowserEntry=null;renderLibrary()});
+$('#libclose').onclick=()=>lib.classList.remove('show');$('#libadd').onclick=()=>$('#file').click();$('#libfolder').onclick=()=>$('#folderfile').click();$('#folderfile').onchange=e=>addLibraryFiles(e.target.files);$('#file').addEventListener('change',e=>addLibraryFiles(e.target.files));$('#libsearch').oninput=()=>{selectedBrowserTrackKey='';selectedBrowserEntry=null;renderLibrary()};$('#browserInternet').onclick=()=>openOnlineBrowser();
+$('#browserLoadSelected').onclick=async()=>{if(!selectedBrowserEntry){msg('Selecciona una canción primero');return}const entry=selectedBrowserEntry,deckIndex=tgt;if(entry.kind==='native')await loadNativeTrack(entry.item,deckIndex);else{const ok=await load(entry.item,deckIndex);if(ok)lib.classList.remove('show')}};
+$('#browserPreviewToggle').onclick=()=>{const b=$('#browserPreviewToggle');b.classList.toggle('primary');if(selectedBrowserEntry){updateBrowserPreview(selectedBrowserEntry);msg('PREVIEW · '+$('#browserPreviewTitle').textContent)}else msg('Selecciona una canción para ver su información')};
+let browserTextScale=1;$('#browserTextDown').onclick=()=>{browserTextScale=Math.max(.8,browserTextScale-.1);document.querySelectorAll('#library .trackTitle').forEach(e=>e.style.fontSize=(16*browserTextScale)+'px')};$('#browserTextUp').onclick=()=>{browserTextScale=Math.min(1.4,browserTextScale+.1);document.querySelectorAll('#library .trackTitle').forEach(e=>e.style.fontSize=(16*browserTextScale)+'px')};
+$('#browserInfo').onclick=()=>alert('BQ DJ LIVE · Biblioteca musical local. BPM y tonalidad aparecen cuando Android o el análisis de pista proporcionan esos datos.');
+
 $('#libclose').onclick=()=>lib.classList.remove('show');$('#libadd').onclick=()=>$('#file').click();$('#libfolder').onclick=()=>$('#folderfile').click();$('#folderfile').onchange=e=>addLibraryFiles(e.target.files);$('#file').addEventListener('change',e=>addLibraryFiles(e.target.files));$('#libsearch').oninput=()=>{selectedBrowserTrack=null;renderLibrary()};$('#browserInternet').onclick=()=>openOnlineBrowser();
 
 /* ---------- controles ---------- */
